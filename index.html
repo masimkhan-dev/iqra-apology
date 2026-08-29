@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mujhe maaf kar do — for iqra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <style>
+        :root {
+            --wine: #2a0a12;
+            --wine-light: #3d121c;
+            --wine-lighter: #4a1a25;
+            --rose: #c47b7b;
+            --rose-light: #d9a0a0;
+            --rose-pale: #f0d5d5;
+            --cream: #f5ede6;
+            --cream-warm: #efe5db;
+            --gold: #c9a96e;
+            --gold-light: #dcc08a;
+            --text-dark: #1a0a0e;
+            --text-soft: #5a3a42;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Noto Nastaliq Urdu', serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--wine) 0%, var(--wine-light) 50%, var(--wine-lighter) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(196,123,123,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(201,169,110,0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(201,169,110,0.3);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        .hero-badge {
+            width: 70px;
+            height: 70px;
+            border: 2px solid rgba(201,169,110,0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            animation: pulseBadge 3s infinite ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0.3); }
+            50% { box-shadow: 0 0 0 15px rgba(201,169,110,0); }
+        }
+
+        .hero-badge i { color: var(--gold); font-size: 1.4rem; }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: rgba(201,169,110,0.4);
+            margin: 0.8rem auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--rose-light);
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title .accent {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--rose);
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        .hero-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            color: var(--rose-light);
+            max-width: 480px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2.2rem;
+            border: 1.5px solid rgba(201,169,110,0.5);
+            border-radius: 50px;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            background: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-cta:hover {
+            background: rgba(201,169,110,0.15);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .hero-cta i {
+            font-size: 0.7rem;
+            animation: bounceDown 2s infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        .hero-footer {
+            margin-top: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.8rem;
+            color: var(--rose);
+            opacity: 0.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── CONTENT ── */
+        .content-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3rem 0 1.5rem;
+            border-bottom: 1px solid rgba(42,10,18,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        .section-header .tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            color: var(--rose);
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .letter-body {
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
+            line-height: 2;
+            color: var(--text-soft);
+        }
+
+        .letter-body p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        .letter-body .highlight {
+            color: var(--wine);
+            font-weight: 500;
+        }
+
+        .letter-body .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--wine);
+            border-left: 3px solid var(--rose);
+            padding-left: 1.2rem;
+            margin: 1.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .letter-body .quote cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--rose);
+            font-style: normal;
+        }
+
+        .numbered-section {
+            margin: 2.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(42,10,18,0.06);
+        }
+
+        .numbered-section:first-of-type { border-top: none; }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid var(--rose);
+            border-radius: 50%;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: var(--rose);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--wine);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .emphasis-box {
+            background: linear-gradient(135deg, rgba(196,123,123,0.08) 0%, rgba(201,169,110,0.05) 100%);
+            border-radius: 12px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .emphasis-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--rose), var(--gold));
+            border-radius: 12px 12px 0 0;
+        }
+
+        .emphasis-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--wine);
+            margin-bottom: 0.8rem;
+        }
+
+        .emphasis-box p { margin-bottom: 0.6rem; }
+        .emphasis-box p:last-child { margin-bottom: 0; }
+
+        .vows-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .vow-card {
+            background: var(--cream-warm);
+            border-radius: 10px;
+            padding: 1.5rem;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .vow-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(42,10,18,0.08);
+        }
+
+        .vow-card .vow-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--rose);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .vow-card .vow-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: var(--wine);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .vow-card .vow-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-soft);
+        }
+
+        .seal-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 3rem 0;
+            gap: 1rem;
+        }
+
+        .seal-divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--rose), transparent);
+            max-width: 120px;
+        }
+
+        .seal-divider .seal {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--rose);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--rose);
+            background: var(--cream);
+        }
+
+        .signature-section {
+            text-align: center;
+            padding: 3rem 0 4rem;
+        }
+
+        .signature-section .closing {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-soft);
+            margin-bottom: 1rem;
+        }
+
+        .signature-section .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--wine);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .signature-section .note {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            color: var(--rose);
+            margin-top: 1rem;
+            opacity: 0.7;
+        }
+
+        .page-footer {
+            background: var(--wine);
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .page-footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            color: var(--rose-light);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        @media (max-width: 600px) {
+            .vows-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.2rem; }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <section class="hero" id="top">
+        <div class="particles" id="particles"></div>
+        <div class="hero-badge"><i class="fas fa-heart"></i></div>
+        <p class="hero-subtitle">For Iqra</p>
+        <div class="hero-divider"></div>
+        <p class="hero-name">dil se &bull; asim</p>
+        <h1 class="hero-title">mujhe maaf<br><span class="accent">kar do</span></h1>
+        <p class="hero-desc">
+            ye page tumhe convince krne ya tumhari feelings ko ghalat kehne k liye ni hai<br>
+            ye sirf wo baten hain jo mujhe usi waqt keh deni chahye thi
+        </p>
+        <a href="#letter" class="hero-cta">Parhna Shuru Kro <i class="fas fa-arrow-down"></i></a>
+        <p class="hero-footer">ek khat &bull; sirf tumhare liye</p>
+    </section>
+
+    <div class="content-wrapper" id="letter">
+        <div class="section-header reveal">
+            <h2>meri iqra <span style="color:var(--rose);">&#10084;</span></h2>
+            <span class="tag"><i class="fas fa-heart" style="font-size:0.6rem;"></i> pehle ye sun lo</span>
+        </div>
+
+        <div class="letter-body">
+            <p class="reveal">
+                mene tumhari sari highlights ek ek word kr k parhi hain aur sach bolu to parhte parhte meri aankhon mai aansu agaye
+            </p>
+            <p class="reveal">
+                mujhe pehle lg rha tha k bat sirf bouquet se start hui hai lekin ab mujhe smjh aya k tumhare andar boht sari purani baten jama thi jo ek sath bahir agai hain
+            </p>
+            <p class="reveal">
+                aur shyd sab se buri bat ye hai k tum itne time se ye sab apne andar le kr chal rhi thi aur mujhe uski gehrai ka andaza hi ni hua
+            </p>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">01</span>
+                <h3 class="section-label">wazaahat</h3>
+                <p><span class="highlight">bouquet wali bat meri glti thi</span> &mdash; isme mera koi defence ni hai</p>
+                <p>tum itne pyar se apni marzi se mere liye bouquet lai thi aur mene us waqt aisi bat krdi jis se tumhe feel hua k na mere ghar mai tumhari cheez ki jaga hai aur na meri life mai tumhari qadar</p>
+                <p>mera matlab wo bilkul ni tha lekin meri bat se tumhe jo feel hua usko mai ignore ni kr skta</p>
+                <p>aur is bat ka mujhe dil se afsos hai</p>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">02</span>
+                <h3 class="section-label">office wali situation mai b mai ghalat tha</h3>
+                <p>mujhe tumhari bat beech mai chhor kr silent ni hona chahye tha</p>
+                <p>mai shyd khud panic aur confuse hogya tha lekin meri confusion ki wajah se tumhe akela aur unsafe feel hua</p>
+                <p>aur us waqt mujhe tumhare sath khara hona chahye tha</p>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">03</span>
+                <h3 class="section-label">meri khamoshi</h3>
+                <p>meri khamoshi ka matlab ye ni hota k mujhe farq ni parta</p>
+                <p>sach ye hai k jab situation boht intense hojati hai aur mujhe lgta hai k meri har bat ulta smjhi jayegi to mai blank hojata hu</p>
+                <p>lekin mujhe ab samjh aya hai k mera chup hojna tumhare liye aur zyada painful hota hai</p>
+                <div class="quote">
+                    &ldquo;meri khamoshi meri weakness ho skti hai lekin meri niyyat ni&rdquo;
+                    <cite>&mdash; ye dil se sach hai</cite>
+                </div>
+            </div>
+
+            <div class="seal-divider reveal">
+                <div class="line"></div>
+                <div class="seal">A<i class="fas fa-heart" style="font-size:0.7rem;margin:0 2px;"></i>I</div>
+                <div class="line"></div>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">04</span>
+                <h3 class="section-label">jab tumne kaha</h3>
+                <p><span class="highlight">&ldquo;jao ye sab apni biwi se kr lena&rdquo;</span></p>
+                <p>mujhe us waqt chup ni rehna chahye tha</p>
+                <p>mujhe usi waqt kehna chahye tha k <span class="highlight">han tum hi ho</span></p>
+                <p>tum ni ho to phir aur kon hai iqra</p>
+                <p>mere dil mai jo jaga biwi ki hoti hai jo apnapan care haq aur importance hoti hai wo tumhari hi hai</p>
+                <p>mai us jaga kisi aur ko soch b ni skta</p>
+                <p>tumne mujhe jitna pyar care loyalty aur apnapan dia hai shyd koi biwi b us se zyada na de ske</p>
+                <p>tum meri life mai koi temporary insan ni ho aur na tumhari jaga kisi aur se compare krne wali hai</p>
+                <p>shyd meri sab se bari glti ye hai k jo importance mai andar se tumhe deta hu wo mai hamesha apne words aur actions se tumhe feel ni krwa pata</p>
+                <p>aur isi wajah se tum doubt krti ho</p>
+                <p>mujhe ye bat usi waqt bol deni chahye thi lekin mai silent hogya</p>
+                <p>mera chup hona ye ni tha k mai tumhe apni life mai ni dekhta</p>
+                <p>mai bs us waqt blank hogya tha aur jo bat dil mai thi wo zuban tak ni la saka</p>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">05</span>
+                <h3 class="section-label">meri niyyat</h3>
+                <p>aqsa wali bat par b ek cheez clear krna chahta hu</p>
+                <p>aqsa meri behn hai aur meri behn hi rahegi</p>
+                <p>kisi insan ka khubsurat hona aur uske liye koi ghalat intention rkhna dono bilkul alag baten hain</p>
+                <p>mere dil mai us hawale se koi ghalat niyyat ni hai</p>
+                <div class="quote">
+                    &ldquo;mohabbat ka ek qibla hota hai jo roz roz change ni hota&rdquo;
+                    <cite>&mdash; ye mera eemaan hai</cite>
+                </div>
+                <p>lekin agar meri teasing ya kisi bat ne tumhe insecure ya disrespect feel krwaya to mujhe us cheez ko defend krne k bajaye samjhna chahye</p>
+                <p>mai tumhe jealous krwa kr ya tang kr k koi point prove ni krna chahta</p>
+                <p>han partner ko insan kabhi tang b krta hai tease b krta hai lekin agar meri teasing limit cross krti hai aur tumhe hurt krti hai to mujhe usko control krna hoga</p>
+                <p>na mujhme koi attitude hai aur na mai savage bn kr tumhe neecha dikhana chahta hu</p>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">06</span>
+                <h3 class="section-label">mashwara</h3>
+                <p>aur rahi chatgpt ya kisi advice ki bat to uska maqsad tumhe control ya manipulate krna ni hota</p>
+                <p>mai help isliye leta hu kyunke kabhi mujhe khud smjh ni ati k situation ko aur kharab kiye baghair apni bat kaise samjhau</p>
+                <p>lekin mujhe ye b pata hai k perfect words ka koi faida ni agar real life mai mere actions same rahen</p>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">07</span>
+                <h3 class="section-label">ehsaas</h3>
+                <div class="emphasis-box">
+                    <h3>ek aur bat jo mai chahta hu tum dil se samjho</h3>
+                    <p><span class="highlight">tum mere liye sirf physical attraction ni ho</span></p>
+                    <p>han tum meri pasandeda insan ho aur tumhare qareeb hona mujhe acha lgta hai</p>
+                    <p>lekin meri nazar mai tumhari value us se boht zyada hai</p>
+                    <p>tumhari care, tumhari loyalty, tumhari masoomiyat, tumhara pagalpan, tumhara gussa, tumhara mere liye effort, aur wo choti choti cheezen jo tum mere liye krti ho</p>
+                    <p>mai sab dekhta hu</p>
+                    <p>shyd bas tumhe utna feel ni krwa saka jitna krwana chahye tha</p>
+                    <p>aur agar kabhi meri wajah se tumhe ye feel hua k mai tumhe sirf tumhare jism k liye chahta hu to ye mere liye boht painful bat hai kyunke mai tumhe us nazar se bilkul ni dekhta</p>
+                    <p>bat agar sirf jism ki hoti to jism duniya mai paiso se b mil jate hain</p>
+                    <p>lekin pasandeda insan ka qareeb hona isliye alag hota hai kyunke uske sath dil mohabbat apnapan aur emotions jude hote hain</p>
+                    <p>iska matlab ye bilkul ni k tum mili to theek aur ni mili to b theek</p>
+                    <p>tum koi cheez ni ho iqra</p>
+                    <p><span class="highlight">tum ek poori insan ho jis ka dil hai jiski feelings hain aur jo mere liye boht importance rkhti hai</span></p>
+                </div>
+            </div>
+
+            <div class="numbered-section reveal">
+                <span class="section-number">08</span>
+                <h3 class="section-label">zameer</h3>
+                <p>tumhara zameer zinda hai &bull; mera b hai</p>
+                <p>mai b insan hu mai b musalman hu aur mai b Allah ko jawab dene wala hu</p>
+                <p>mera b dil hai bilkul wese hi jese tumhara hai</p>
+                <p>mai ni chahta k meri wajah se tum Allah se apne parents se ya khud ki nazron mai guilty feel kro</p>
+                <p>jo cheezen baad mai hum dono ko andar se toren ya guilt mai dalen unko repeat krna pyar ni hai</p>
+                <p>agar hum ek dusre se mohabbat krte hain to hume ek dusre ko protect b krna chahye</p>
+                <p>isliye ab mai sirf sorry bol kr bat khatam ni krna chahta</p>
+                <p><span class="highlight">mai apne actions change krna chahta hu</span></p>
+            </div>
+
+            <div class="vows-grid reveal">
+                <div class="vow-card">
+                    <div class="vow-num">01</div>
+                    <div class="vow-title">pehle sununga</div>
+                    <div class="vow-text">jab hum bat krengy to pehle tum bolo gi aur mai bina beech mai defend kiye tumhari poori bat sununga</div>
+                </div>
+                <div class="vow-card">
+                    <div class="vow-num">02</div>
+                    <div class="vow-title">silent ni honga</div>
+                    <div class="vow-text">agar mujhe kisi bat ka jawab us waqt smjh ni aya to mai gayab ya silent ni honga, mai tumhe bataunga k mujhe thora waqt chahye lekin mai bat chhor kr ni ja rha</div>
+                </div>
+                <div class="vow-card">
+                    <div class="vow-num">03</div>
+                    <div class="vow-title">actions dikhaunga</div>
+                    <div class="vow-text">mai perfect words aur qasmon se zyada apni daily communication care aur behaviour mai change dikhana chahta hu</div>
+                </div>
+                <div class="vow-card">
+                    <div class="vow-num">04</div>
+                    <div class="vow-title">respect aur understanding dono taraf</div>
+                    <div class="vow-text">na mai tumhari feelings ko overthinking keh kr dismiss kru aur na hum gusse mai ek dusre ko punish kren neecha dikhayen ya intentionally hurt kren</div>
+                </div>
+            </div>
+
+            <div class="seal-divider reveal">
+                <div class="line"></div>
+                <div class="seal"><i class="fas fa-heart" style="font-size:0.9rem;"></i></div>
+                <div class="line"></div>
+            </div>
+
+            <div class="emphasis-box reveal" style="text-align:center;">
+                <p>jab tum gusse mai mere bare mai ye maan leti ho k mai bura hu mera intention ghalat hai ya mai tumhe use kr rha hu to mujhe b boht hurt hota hai aur mai blank hojata hu</p>
+                <p style="margin-top:1rem;">mai ye ni keh rha k tumhari feelings ghalat hain</p>
+                <p style="margin-top:1rem;">mai bs chahta hu k jese mai tumhari feelings ko samjhu wese tum b meri niyyat ko foran sab se bura na samjho</p>
+                <p style="margin-top:1rem;">mai glti kr skta hu aur boht dafa krta hu lekin meri har glti ka matlab ye ni k mai poora insan hi ghalat hu ya tumhare liye mera dil ganda hai</p>
+            </div>
+
+            <div class="emphasis-box reveal" style="text-align:center; background: linear-gradient(135deg, rgba(42,10,18,0.05) 0%, rgba(196,123,123,0.08) 100%);">
+                <p><span class="highlight">iqra mai tumhara dushman ni hu</span></p>
+                <p style="margin-top:1rem;">aur tum meri dushman ni ho</p>
+                <p style="margin-top:1rem;">hum dono hurt hue hain aur dono apni apni jaga smjhe jana chahte hain</p>
+                <p style="margin-top:1rem;">mai perfect insan ni hu &mdash; mai glti krta hu, kabhi situation sahi handle ni kr pata, kabhi us waqt chup hojata hu jab mujhe bolna chahye, aur kabhi mazak mai limit cross kr deta hu</p>
+                <p style="margin-top:1.5rem; font-style:italic; color:var(--wine); font-size:1.1rem;">lekin ek bat mai tumhe dil se keh skta hu</p>
+                <p style="margin-top:0.5rem; font-size:1.2rem; color:var(--wine); font-weight:600;">mera dil tumhare liye ghalat ni hai</p>
+                <p style="margin-top:1rem;">mai tumhe jaan boojh kr hurt ni krna chahta</p>
+                <p>na tumhe use krna chahta hu</p>
+                <p>na tumhari loyalty care aur mohabbat ko casually leta hu</p>
+                <p style="margin-top:1rem;">tumne jo kuch likha usme boht sa dard tha aur mai maanta hu k us dard mai meri baton aur actions ka hissa hai</p>
+                <p style="margin-top:1rem;">mai apni gltiyon ki zimmedari leta hu</p>
+                <p>bas tumse itna chahta hu k meri gltiyon ko dekho lekin unke peeche meri poori niyyat ko ghalat mat samjho</p>
+            </div>
+
+            <div class="emphasis-box reveal" style="text-align:center; border:2px solid var(--rose); background:transparent;">
+                <p style="font-size:1.15rem; color:var(--wine); font-style:italic;">is dafa jab hum bat kren to ek dusre ko ghalat sabit krne k liye ni</p>
+                <p style="margin-top:0.8rem; font-size:1.3rem; color:var(--wine); font-weight:600;">ek dusre ko smjhne k liye bat kren <span style="color:var(--rose);">&#10084;</span></p>
+            </div>
+
+            <p class="reveal" style="text-align:center; margin-top:2rem; color:var(--rose);">aur tumhe abhi jawab dena zaroori ni hai</p>
+            <p class="reveal" style="text-align:center;">thora waqt chahye to lelo</p>
+            <p class="reveal" style="text-align:center;">mai bas chahta tha k is dafa jo mere dil mai hai wo adhoora na reh jaye</p>
+
+        </div>
+
+        <div class="signature-section reveal">
+            <p class="closing">hamesha dil se</p>
+            <p class="name">asim <span style="color:var(--rose);">&#10084;</span></p>
+            <p class="note">jawab abhi dena zaroori ni hai &bull; apna waqt lelo</p>
+        </div>
+
+    </div>
+
+    <footer class="page-footer">
+        <p>wapas upar &uarr; &nbsp;&bull;&nbsp; made with honesty</p>
+    </footer>
+
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 8 + 's';
+            p.style.animationDuration = (6 + Math.random() * 6) + 's';
+            particlesContainer.appendChild(p);
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.hero-badge', { scale: 0, opacity: 0, duration: 1, ease: 'back.out(1.7)', delay: 0.2 });
+        gsap.from('.hero-subtitle', { y: 20, opacity: 0, duration: 0.8, delay: 0.5 });
+        gsap.from('.hero-divider', { scaleX: 0, opacity: 0, duration: 0.6, delay: 0.7 });
+        gsap.from('.hero-name', { y: 15, opacity: 0, duration: 0.8, delay: 0.9 });
+        gsap.from('.hero-title', { y: 40, opacity: 0, duration: 1.2, ease: 'power3.out', delay: 1.1 });
+        gsap.from('.hero-desc', { y: 20, opacity: 0, duration: 0.8, delay: 1.5 });
+        gsap.from('.hero-cta', { y: 20, opacity: 0, duration: 0.8, delay: 1.8 });
+        gsap.from('.hero-footer', { opacity: 0, duration: 1, delay: 2.2 });
+
+        gsap.utils.toArray('.reveal').forEach((el, i) => {
+            gsap.to(el, {
+                scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+                opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: i % 3 * 0.1
+            });
+        });
+
+        document.querySelector('.hero-cta').addEventListener('click', (e) => {
+            e.preventDefault();
+            gsap.to(window, { duration: 1.2, scrollTo: '#letter', ease: 'power2.inOut' });
+        });
+
+        gsap.to('.hero-title', {
+            scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+            y: 80, opacity: 0.3
+        });
+    </script>
+</body>
+</html>
